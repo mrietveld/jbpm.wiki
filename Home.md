@@ -1,1 +1,4 @@
-Welcome to the jbpm wiki!
+
+# Pages
+
+- [Compensation](wiki/Compensation)
