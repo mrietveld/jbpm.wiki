@@ -1,4 +1,5 @@
-[Work Plans](Compensation-Work-Breakdown)
+[Work Plans](Compensation-Work-Breakdown)    
+[Notes](Compensation-Implementation-Notes)
 </p>    
 # Compensation
 
