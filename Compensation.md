@@ -1,9 +1,9 @@
 # Compensation
 
-### Compensation start event: 
+## Compensation start event: 
 - may ONLY be used for an event subprocess
  
-### Compensation boundary event: 
+## Compensation boundary event: 
 #### Meaning:
  - purpose: link an activity with its associated compensating activity
    - association used to link it to a single compensating activity
@@ -21,17 +21,17 @@
 #### Structure:
  - it has no outgoing sequence flow
 
-### Compensation end event: 
- Meaning:
+## Compensation end event: 
+#### Meaning:
  - aborts the associated Transaction of the Sub-Process.
  - indicates that compensation is necessary. 
- Function:
+#### Function:
    + If there is *AN* identified activity:
      - the successfully completed Activity will be compensated. 
    + If no Activity is identified, *ALL* successfully completed Activities 
      visible from the Compensation End Event are compensated, in reverse order 
      of their Sequence Flows. 
-  Structure:
+#### Structure:
   - Compensated activity/ies MUST be visible from the Compensation End Event 
     (CEE), which means one of : 
     • The CEE is contained in normal flow at the same level of Sub-Process.
@@ -41,24 +41,25 @@
     . have a boundary Compensation Event 
     . or contain a Compensation Event Sub-Process.
 
-Compensation association: 
+## Compensation association: 
  - Compensation Association occurs outside the normal flow of the Process and 
    is based upon a Compensation Intermediate Event.
  - The Compensation Intermediate Event is triggered through the failure of a 
    transaction or a throw Compensation Event.
  - The target of the Association MUST be marked as a Compensation Activity.
 
-Compensation Event Sub-Process
+## Compensation Event Sub-Process
  - contained with a process or sub-process
  - executed *outside* the normal flow
  - can access data that is part of its parent
    - the snapshot of data from when its parent completed
  - can recursively trigger compensation for activities contained in its parent
 
-Compensation Handlers? 
+## Compensation Handlers? 
+
 ---
 
-Cancel (Intermediate) event: 
+## Cancel (Intermediate) event: 
  - used(/activated) when the source of the (transaction) failure is within the
    transaction subprocess, *not* after the completion
  - MUST be attached to the boundary of the transactional subprocess
@@ -79,7 +80,7 @@ Cancel (Intermediate) event:
  - ALL other types of interrupting boundary events on a transactional subprocess
    abort the transaction *without compensation*.
 
-Cancel End Event: 
+## Cancel End Event: 
  - This type of End is used within a Transaction Sub-Process. 
  - Indicates that the Transaction should be cancelled 
  - will trigger a Cancel Intermediate Event attached to the Sub-Process 
@@ -89,7 +90,7 @@ Cancel End Event:
 
 ---
 
-Business Transactions / Transactional Subprocesses 
+## Business Transactions / Transactional Subprocesses 
  - A transaction is a Sub-Process that 
    - is supported by a special protocol 
    - that insures that all parties involved have complete agreement 
@@ -133,5 +134,3 @@ Business Transactions / Transactional Subprocesses
    - Success
    - Fail (unsuccessful/Cancel)
    - Hazard
-
-
