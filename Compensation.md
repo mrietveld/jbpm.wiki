@@ -1,20 +1,45 @@
 > [Wiki](Home) ▸ **Compensation**
 
-## SubPages
+## Further pages
 [Work Plans](Compensation-Work-Breakdown)    
 [Notes](Compensation-Implementation-Notes)
 
 ## Table of Contents
 
-- [Compensation Elements](Compensation#compensation)
+- [Introduction](Compensation#introduction)
+- [Compensation Elements](Compensation#compensation-elements)
+  - [Compensation Start (catch) Event](Compensation#compensation-start-catch-event)
+  - [Compensation Intermediate (Boundary) (catch) Event](Compensation#compensation-intermediate-boundary-catch-event)
+  - [Compensation End (throw) Event](Compensation#compensation-end-throw-event)
+  - [Compensation Association](Compensation#compensation-association)
+  - [Compensation Event Sub-Process](Compensation#compensation-event-sub-process)
+  - [Compensation Handlers](Compensation#compensation-handlers)
+- [Cancel Elements](Compensation#cancel-elements)
+  - [Cancel Intermediate (catch) Event](Compensation#cancel-intermediate-catch-event)
+  - [Cancel End (throw) Event](Compensation#cancel-end-throw-event)
+- [Transactions and Sub-Processes](Compensation#transactions-and-sub-processes)
+  - [Business Transactions / Transactional Sub-Processes](Compensation#business-transactions--transactional-sub-processes)
 
 </p>    
-# Compensation
+# Introduction
 
-## Compensation Start (catch) event 
+This is a compilation of notes concerning Compensation from the following sources: 
+
+- The OMG [BPMN2 Specification (2011-01-03)](http://www.omg.org/spec/BPMN/2.0/)
+- [BPMN Method and Style, 2nd Edition](http://www.amazon.com/Method-Style-Edition-Implementers-Guide/dp/0982368119), by Bruce Silver
+
+Everything below can be found in either one or both of the above sources. 
+
+Because the BPMN2 specification is not particularly clear on some points, including Compensation, 
+I created these notes in order to figure out the exact (implementation) definition of Compensation
+and associated elements and functionalities.
+
+# Compensation Elements
+
+## Compensation Start (catch) Event 
 - May ONLY be used for an event subprocess
  
-## Compensation Intermediate (Boundary) (catch) event 
+## Compensation Intermediate (Boundary) (catch) Event 
 #### Meaning
 - Entry point for an associated compensating activity to an activity
   - An association is used to link it to a single compensating activity
@@ -35,7 +60,7 @@
 #### Structure
 - It has no outgoing sequence flow
 
-## Compensation End (throw) event
+## Compensation End (throw) Event
 
 #### Meaning
 - Aborts the associated Transaction of the Sub-Process.
@@ -52,8 +77,8 @@
 - Compensated activity/ies **must** be visible from the Compensation End Event 
     (CEE), which means one of the following: 
   1. The CEE is contained in normal flow at the same level of Sub-Process.
-  2. The CEE is contained in a Compensation Event Subprocess that is 
-     contained in the Subprocess containing the Activity/ies.
+  2. The CEE is contained in a Compensation Event Sub-Process that is 
+     contained in the Sub-Process containing the Activity/ies.
   3. To be compensated, an Activity **must** 
       - have a boundary Compensation Event 
       - or contain a Compensation Event Sub-Process.
@@ -81,9 +106,9 @@
     
 </p>    
 </p>    
-# Cancel
+# Cancel Elements
 
-## Cancel Intermediate (catch) event
+## Cancel Intermediate (catch) Event
 - **all** other types of interrupting boundary events on a transactional subprocess
   abort the transaction *without compensation*.
 
@@ -124,9 +149,9 @@
 
 </p>    
 </p>    
-# Transactions and SubProcesses
+# Transactions and Sub-Processes
 
-## Business Transactions / Transactional Subprocesses 
+## Business Transactions / Transactional Sub-Processes 
 
 #### Meaning
 - A transaction is a Sub-Process that 
@@ -163,7 +188,7 @@
        and the flow will continue from the Error Intermediate Event
 
 #### Structure
-- Transactional Subprocess attributes: 
+- Transactional Sub-Process attributes: 
   - "method" : an attribute that defines the Transaction method used to commit
     or cancel a transaction. It *should* be set to a technology specific URI.
        - http://schemas.xmlsoap.org/ws/2004/10/wsat
