@@ -102,8 +102,33 @@ and associated elements and functionalities.
 #### Structure
 - Contained within a process or sub-process
 
-## Compensation Handlers? 
-    
+## Compensation Handlers
+#### Meaning
+- A Compensation Handler is made up of the following: 
+  - A *catch* Compensation Event
+      - This is either a Compensation Intermediate Boundary Event
+      - or the Compensation Start Event of a Compensation Event Sub-Process
+  - A set of Activities triggered by the Compensation Event
+
+#### Function
+- Compensation can occur in Loop or Multi-Instance Sub-Processes
+  - each (Loop or Multi-Instance) instance has it's own Compensation Handler instance
+  - Triggering compensation for *one* individual Multi-Instance Sub-Process instance
+    triggers compensation for *all* instances ("within the current scope").
+      - This applies regardless of whether the Compensation Handler is a 
+        Boundary Event Compensation Handler or a Event Sub-Process Compensation Handler.
+
+#### Structure
+- The set of activities in a Compensation Handler complies with the following:
+  - The set is not connected to other portions of the BPMN Model
+  - When the catch Event is a Boundary Event:
+      - This must then be either a Task or a (non-Event) Sub-Process.
+      - This will be a set of *only* one activity.
+  - When the catch Event is the Start Event (of a Compensation Event Sub-Process):
+      - This is the Compensation Event Sub-Process itself
+  - The Compensation activity *should* have the `isForCompensation` attribute set to true
+      - This is implied by 10.6.1 and Figure 10.121, but not explicitly stated.
+
 </p>    
 </p>    
 # Cancel Elements
