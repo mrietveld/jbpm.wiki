@@ -1,7 +1,13 @@
 > [Wiki](Home) ▸ **Compensation**
 
+## SubPages
 [Work Plans](Compensation-Work-Breakdown)    
 [Notes](Compensation-Implementation-Notes)
+
+## Table of Contents
+
+- [Compensation Elements](Compensation#compensation)
+
 </p>    
 # Compensation
 
