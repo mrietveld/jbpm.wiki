@@ -1,7 +1,5 @@
 > [Wiki](Home) ▸ [Compensation](Compensation) ▸ **Compenesation Work Breakdown**
 
-### Work Breakdown
-</p>
 ## Compensation
 
 1. Boundary Event, Association, End Event (identified compensation activity)
