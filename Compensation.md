@@ -11,7 +11,7 @@
   - [Compensation Handlers](Compensation#compensation-handlers)
   - [Compensation Intermediate (Boundary) (catch) Event](Compensation#compensation-intermediate-boundary-catch-event)
   - [Compensation Start (catch) Event](Compensation#compensation-start-catch-event)
-  - [Compensation End/Boundary (throw) Event](Compensation#compensation-endintermediate-throw-event)
+  - [Compensation End/Intermediate (throw) Event](Compensation#compensation-endintermediate-throw-event)
   - [Compensation Event Sub-Process](Compensation#compensation-event-sub-process)
   - [Compensation Association](Compensation#compensation-association)
 - [Cancel Elements](Compensation#cancel-elements)
