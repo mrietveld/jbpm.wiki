@@ -143,11 +143,8 @@ and associated elements and functionalities.
   abort the transaction *without compensation*.
 
 #### Meaning
-- Identical to Error *except* that before beginning the error handling,
-  "_Cancel implictly commands compensation_". 
-  - All successfully completed activities wthin the transaction 
-    (that have defined compensating activities) are undone by those
-    compensating activities. 
+- Identical to Error *except* that before beginning the error handling, _cancel implictly commands compensation_. 
+  - All successfully completed activities wthin the transaction (that have defined compensating activities) are undone by those compensating activities. 
 
 #### Function
 - Used(/activated) when the source of the (transaction) failure is within the
@@ -155,8 +152,8 @@ and associated elements and functionalities.
 - Interrupting, like an error
   - Always interrupts the activity to which it is attached
 - Triggered if: 
-  - a Cancel End Event is reached in the transactional subprocess
-  - a transaction-protocol "Cancel" message is received while the transaction
+  - A Cancel End Event is reached in the transactional subprocess
+  - A transaction-protocol "Cancel" message is received while the transaction
     is being executed.
 
 #### Structure
