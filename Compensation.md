@@ -8,12 +8,12 @@
 
 - [Introduction](Compensation#introduction)
 - [Compensation Elements](Compensation#compensation-elements)
-  - [Compensation Start (catch) Event](Compensation#compensation-start-catch-event)
-  - [Compensation Intermediate (Boundary) (catch) Event](Compensation#compensation-intermediate-boundary-catch-event)
-  - [Compensation End (throw) Event](Compensation#compensation-end-throw-event)
-  - [Compensation Association](Compensation#compensation-association)
-  - [Compensation Event Sub-Process](Compensation#compensation-event-sub-process)
   - [Compensation Handlers](Compensation#compensation-handlers)
+  - [Compensation Intermediate (Boundary) (catch) Event](Compensation#compensation-intermediate-boundary-catch-event)
+  - [Compensation Start (catch) Event](Compensation#compensation-start-catch-event)
+  - [Compensation End/Boundary (throw) Event](Compensation#compensation-endintermediate-throw-event)
+  - [Compensation Event Sub-Process](Compensation#compensation-event-sub-process)
+  - [Compensation Association](Compensation#compensation-association)
 - [Cancel Elements](Compensation#cancel-elements)
   - [Cancel Intermediate (catch) Event](Compensation#cancel-intermediate-catch-event)
   - [Cancel End (throw) Event](Compensation#cancel-end-throw-event)
@@ -35,72 +35,6 @@ I created these notes in order to figure out the exact (implementation) definiti
 and associated elements and functionalities.
 
 # Compensation Elements
-
-## Compensation Start (catch) Event 
-- May ONLY be used for an event subprocess
- 
-## Compensation Intermediate (Boundary) (catch) Event 
-#### Meaning
-- Entry point for an associated compensating activity to an activity
-  - An association is used to link it to a single compensating activity
-- Triggered through the failure of a transaction or a throw Compensation Event.
-
-#### Function
-- "catches" the Compensation Event
-- \* triggered by a "thrown compensation" TARGETING that activity
-- ? can only be triggered *after* the associate activity completes successfullly. 
-  - =?> not interupting? 
-- If the attached-to activity
-  - has not started
-  - is still running when the transaction fails (e.g. when the event is triggered)
-  - completes unsuccessfully
-- Then 
-  - the compensating activity must not run
-
-#### Structure
-- It has no outgoing sequence flow
-
-## Compensation End (throw) Event
-
-#### Meaning
-- Aborts the associated Transaction of the Sub-Process.
-- Indicates that compensation is necessary. 
-
-#### Function
-- If there is **an** identified activity:
-  - the successfully completed Activity will be compensated. 
-- If no Activity is identified, **all** successfully completed Activities 
-  visible from the Compensation End Event are compensated, in reverse order 
-  of their Sequence Flows. 
-
-#### Structure
-- Compensated activity/ies **must** be visible from the Compensation End Event 
-    (CEE), which means one of the following: 
-  1. The CEE is contained in normal flow at the same level of Sub-Process.
-  2. The CEE is contained in a Compensation Event Sub-Process that is 
-     contained in the Sub-Process containing the Activity/ies.
-  3. To be compensated, an Activity **must** 
-      - have a boundary Compensation Event 
-      - or contain a Compensation Event Sub-Process.
-
-## Compensation association
-#### Function
-- Links an activity with its associated compensating activity
-
-#### Structure    
-- Compensation association occurs outside the normal flow of the Process and 
-  is based upon a Compensation Intermediate Event.
-- The target of the Association **must** be marked as a Compensation Activity.
-
-## Compensation Event Sub-Process
-#### Function
-- Executed *outside* the normal flow
-- Can access data that is part of its parent
-  - Specifically, the snapshot of data from when its parent completed
-- Can recursively trigger compensation for activities contained in its parent
-
-#### Structure
-- Contained within a process or sub-process
 
 ## Compensation Handlers
 #### Meaning
@@ -128,6 +62,77 @@ and associated elements and functionalities.
       - This is the Compensation Event Sub-Process itself
   - The Compensation activity *should* have the `isForCompensation` attribute set to true
       - This is implied by 10.6.1 and Figure 10.121, but not explicitly stated.
+
+## Compensation Intermediate (Boundary) (catch) Event 
+#### Meaning
+- Trigger/Entry point for an associated compensating activity
+  - An association is used to link it to a single compensating activity
+
+#### Function
+- Triggered through one of the following:
+  - the failure of a transaction
+  - a thrown Compensation Event that targets the activity it's attached to
+  - a thrown non-specific (broadcast) Compensation Event 
+  - a thrown error inside a Sub-Process which contains no error Event Sub-Process
+- Can only be triggered *after* the attached-to activity completes successfullly. 
+- If one of the following is true for the attached-to activity:
+  - has not started
+  - is still running when the transaction fails (e.g. when the event is triggered)
+  - completes unsuccessfully
+- Then 
+  - the compensating activity must not run
+
+#### Structure
+- It has no outgoing sequence flow
+
+## Compensation Start (catch) Event 
+- May ONLY be used for an event subprocess
+
+#### Function
+- See the [Function section of Compensation Intermediate Events](Compensation#function-1)
+  - Substitute the parent Sub-Process for the attached-to Activity in the above rules.
+
+## Compensation End/Intermediate (throw) Event
+
+#### Meaning
+- Aborts the associated Transaction of the Sub-Process.
+- Indicates that compensation is necessary. 
+
+#### Function
+- If there is **an** identified activity:
+  - the successfully completed Activity will be compensated. 
+- If no Activity is identified, **all** successfully completed Activities 
+  visible from the Compensation End Event are compensated, in reverse order 
+  of their Sequence Flows. 
+
+#### Structure
+- Compensated activity/ies **must** be visible from the Compensation Throw Event 
+    (CTE), which means one of the following: 
+  1. The CTE is contained in normal flow at the same level of Sub-Process.
+  2. The CTE is contained in a Compensation Event Sub-Process that is 
+     contained in the Sub-Process containing the Activity/ies.
+  3. To be compensated, an Activity **must** 
+      - have a boundary Compensation Event 
+      - or contain a Compensation Event Sub-Process.
+
+## Compensation Event Sub-Process
+#### Function
+- Executed *outside* the normal flow
+- Can access data that is part of its parent
+  - Specifically, the snapshot of data from when its parent completed
+- Can recursively trigger compensation for activities contained in its parent
+
+#### Structure
+- Contained within a process or sub-process
+
+## Compensation association
+#### Function
+- Links an activity with its associated compensating activity
+
+#### Structure    
+- Compensation association occurs outside the normal flow of the Process and 
+  is based upon a Compensation Intermediate Event.
+- The target of the Association **must** be marked as a Compensation Activity.
 
 </p>    
 </p>    
