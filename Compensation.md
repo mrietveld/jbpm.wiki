@@ -227,7 +227,7 @@ and associated elements and functionalities.
   participants have successfuly completed their end of the transaction.
   2. Then the flow will move up to the higher-level process. 
       - If 
-        - one of the participants "ends up with a problem that causes a Cancel or a Hazard", 
+          - one of the participants "ends up with a problem that causes a Cancel or a Hazard", 
       - then 
-        - the flow will move to the appropriate intermediate event, 
-        - even though it apparently finished successufly. 
+          - the flow will move to the appropriate intermediate event, 
+          - even though it apparently finished successufly. 
