@@ -7,6 +7,7 @@
 ## Table of Contents
 
 - [Introduction](Compensation#introduction)
+- [Introduction](Compensation#basic-definitions)
 - [Compensation Elements](Compensation#compensation-elements)
   - [Compensation Handlers](Compensation#compensation-handlers)
   - [Compensation Intermediate (Boundary) (catch) Event](Compensation#compensation-intermediate-boundary-catch-event)
@@ -34,9 +35,32 @@ Because the BPMN2 specification is not particularly clear on some points, includ
 I created these notes in order to figure out the exact (implementation) definition of Compensation
 and associated elements and functionalities.
 
+# Basic Definitions
+
+    An **Activity** is a process step that can be atomic (*Tasks*) or decomposable (*Sub-Processes*) and is
+    executed by either a system (automated) or humans (manual).
+BPMN2 spec, pp. 428
+
 # Compensation Elements
 
+    Compensation of a successfully completed Activity triggers its compensation handler. The
+    compensation handler is eeither user defined or implicit. The implicit compensation handler of a
+    Sub Process calls all compensation handlers of its enclosed Activities in the reverse
+    order of Sequence Flow dependencies. If compensation is invoked for an Activity that has not yet
+    completed, or has not completed successfully, nothiing happens (in particular, no error is
+    raised). 
+BPMN2 spec, p. 235
+
+This implies that compensation is recursive: 
+- The implicit compensation handler ("general" compensation) calls all of the compensation handlers
+  of `its enclosed Activities`. Since sub processes are also activities, that means that the
+  implicit compensation handlers can be called on the child sub processes of that sub process, and
+  so forth. 
+- While the specification mentions Sub Process(es) and not Processes, it seems logical to apply the
+  same logic to the top level process. 
+
 ## Compensation Handlers
+
 #### Meaning
 - A Compensation Handler is made up of the following: 
   - A *catch* Compensation Event
@@ -116,6 +140,13 @@ and associated elements and functionalities.
       - or contain a Compensation Event Sub-Process.
 
 ## Compensation Event Sub-Process
+
+    A Compensation Event Sub-Process is contained within a Process or Sub-Processes. It can access
+    data that is part of its parent, including the snapshot of the point in time when its parent 
+    has completed. A Compensation Event Sub-Process can in particular recursively trigger 
+    compensation for Activities contained in its parent.
+BPMN2 spec, P. 441
+
 #### Function
 - Executed *outside* the normal flow
 - Can access data that is part of its parent
