@@ -78,6 +78,10 @@ following is written:
 
     - The Compensation Intermediate Event is contained in a Compensation Event Sub-Process which is
       contained in the Sub-Process containing the Activities. 
+
+    To be compensated, an Activity MUST have a boundary Compensation Event, or contain a Compensation
+    Event Sub-Process.
+
 BPMN2 spec, p. 252
     
 
