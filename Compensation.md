@@ -43,21 +43,42 @@ BPMN2 spec, pp. 428
 
 # Compensation Elements
 
+##  Compensation Visibility
+
+In short, compensation is neither inner- nor outer-recursive. It only applies to the compensation
+handlers on activites at it's own level. 
+
     Compensation of a successfully completed Activity triggers its compensation handler. The
-    compensation handler is eeither user defined or implicit. The implicit compensation handler of a
+    compensation handler is either user defined or implicit. The implicit compensation handler of a
     Sub Process calls all compensation handlers of its enclosed Activities in the reverse
     order of Sequence Flow dependencies. If compensation is invoked for an Activity that has not yet
     completed, or has not completed successfully, nothiing happens (in particular, no error is
     raised). 
 BPMN2 spec, p. 235
 
-This implies that compensation is recursive: 
-- The implicit compensation handler ("general" compensation) calls all of the compensation handlers
-  of `its enclosed Activities`. Since sub processes are also activities, that means that the
-  implicit compensation handlers can be called on the child sub processes of that sub process, and
-  so forth. 
-- While the specification mentions Sub Process(es) and not Processes, it seems logical to apply the
-  same logic to the top level process. 
+However, with regards to a activities compensated by a Compensation Intermediate Event, the 
+following is written: 
+
+    The Activity MUST be visible from the Compensation Intermeidate Event, i.e., one of the
+    following MUST be true: 
+
+    - The Compensation Intermediate Event is contained in normal flow at the same level of
+      Sub-Process. 
+
+    - The Compensation Intermediate Event is contained in a Compensation Event Sub-Process which is
+      contained in the Sub-Process containing the Activity. 
+
+    If no activity is identified, all successfully completed Activities visible from the
+    compensation Intermediate Event are compensated, in reverse order of their Sequence Flows.
+    Visible means one of the following: 
+
+    - The Compensation Intermediate Event is contained in normal flow and at the same level of
+      Sub-Process as the Activities. 
+
+    - The Compensation Intermediate Event is contained in a Compensation Event Sub-Process which is
+      contained in the Sub-Process containing the Activities. 
+BPMN2 spec, p. 252
+    
 
 ## Compensation Handlers
 
