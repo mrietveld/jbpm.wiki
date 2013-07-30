@@ -7,8 +7,9 @@
 ## Table of Contents
 
 - [Introduction](Compensation#introduction)
-- [Introduction](Compensation#basic-definitions)
+- [Basic Definitions](Compensation#basic-definitions)
 - [Compensation Elements](Compensation#compensation-elements)
+  - [Compensation Visibility](Compensation#compensation-visibility)
   - [Compensation Handlers](Compensation#compensation-handlers)
   - [Compensation Intermediate (Boundary) (catch) Event](Compensation#compensation-intermediate-boundary-catch-event)
   - [Compensation Start (catch) Event](Compensation#compensation-start-catch-event)
@@ -37,7 +38,7 @@ and associated elements and functionalities.
 
 # Basic Definitions
 
-    An **Activity** is a process step that can be atomic (*Tasks*) or decomposable (*Sub-Processes*) and is
+    An Activity is a process step that can be atomic (*Tasks*) or decomposable (*Sub-Processes*) and is
     executed by either a system (automated) or humans (manual).
 BPMN2 spec, pp. 428
 
