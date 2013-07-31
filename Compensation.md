@@ -83,7 +83,21 @@ following is written:
     Event Sub-Process.
 
 BPMN2 spec, p. 252
-    
+   
+This means the following: 
+
+- Compensation Boundary Events are visible from all other elements at the same level. 
+  - For example, a CBE in on a task in a sub-process is visible *only* to every other element 
+    in the same sub-process (at the same level of sub-process, e.g. not nested or outside that
+    sub-process)
+- Compensation Event Sub-Processes are visible from all other elements at the same level *as the
+  (sub-)process which contains the Compensation Event Sub-Process*. 
+  - For example, a CESP in a sub-process in a process, is visible *only* to all other elements at
+    the (root) process level. Once you consider that CESPs in a sub-process can only be signalled
+    once that sub-process completes, you can then see that this make sense. 
+- This means that it's *possible* for a sub-process to have **2** compensation handlers: one Compensation 
+  Boundary Event (attached to the boundary of the sub-process) and one Compensation Event
+  Sub-Process, within the sub-process itself. Both have the same level of visibility.
 
 ## Compensation Handlers
 
