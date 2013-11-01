@@ -147,7 +147,9 @@ This means the following:
   - the compensating activity must not run
 
 #### Structure
-- It has no outgoing sequence flow
+- It has no outgoing sequence flow.
+- It `MUST only be attached to the boundary of an Activity`. (BPMN2 spec, p. 263)
+  - An Activity is either a Task or a Sub-Process (see [Basic Definitions](Compensation#basic-definitions)).
 
 ## Compensation Start (catch) Event 
 - May ONLY be used for an event subprocess
