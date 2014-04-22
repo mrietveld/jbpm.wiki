@@ -6,6 +6,9 @@
 BPMN2 process. The textbook example is the "Travel Booking example" by Falko Menge, 
 which can be found [here (pdf)](http://www.omg.org/spec/BPMN/20100601/10-06-02.pdf).
 
+I have extensive notes on my interpretation of the (BPMN2) spec on Compensation which can be found 
+[here](https://github.com/mrietveld/jbpm/wiki/Compensation).
+
 #### "Stackless" refactoring
 
 Part of the challenge is that the jBPM engine is a "stack-based" engine: a process instance
@@ -17,7 +20,7 @@ Compensation, however, has a number of semantics which make it unique with regar
 behaviours in BPMN2:
 - trigger order
 - "saved-state" logic (order of compensation handlers)
-- other "meta" logic (transaction integrity, compensation handler can be asynchronously executed)
+- other "meta" logic (transaction integrity, compensation handlers can be asynchronously executed)
 
 In order to implement these, the first step is to refactor the core engine from a "stack-based" 
 execution model to a "queue/loop" based model, where the following node is executed by retrieving
@@ -34,10 +37,13 @@ Kris's description:
 > transaction subprocesses.
 
 "transaction subprocesses" refer to Business Transactions, which are a part of Compensation. 
+"asynchronous continuations" are necessary in order to implement asynchronous Compensation
+Handlers. 
 
 ### Goals
 
-Fully implement Compensation in jBPM
+Fully implement Compensation in jBPM, or at least implement the "80% practical/most requested"  
+features. 
 
 ### Current Status
 
@@ -50,23 +56,29 @@ At the moment, I'm working on refactoring the engine from "stack-based" to "stac
 ### Work Plan
 
 - Stackless refactoring
+  - Code
+  - Documentation?
 - Persistent compensation
-  - Documentation
+  - Code
   - Quickstarts/examples
+  - Documentation
 - Business Transactions
-  - Documentation
+  - Code
   - Quickstarts/examples
+  - Documentation
 
 ### Tentative schedule
 
-Milestones | Dates | Focus | Deliverable
----------- | ----- | ----- | -----------
-"Stackless" |      |       |           
-Persistence |      |       |
-Business Transactions |    |
+Milestones                   | Dates | Focus | Deliverable
+-------------- ------------- | ----- | ----- | -----------
+"Stackless"                  |      |       |           
+Persistence (code)           |      |       |
+Business Transactions (code) |    |
 
 ### Task Breakdown
 
+- The "Stackless" refactoring is a big task, because we're intrinsically changing the structure
+of the engine. 
 
 ### Coordination with other teams
 
@@ -76,3 +88,4 @@ Business Transactions |    |
 - QE/QA: keep QE/QA as up-to-date as possible to give them a jump on testing this
 - Documentation: keep them aware of documentation developments (in community docs) so that they 
   can gradually add them to the product docs
+
