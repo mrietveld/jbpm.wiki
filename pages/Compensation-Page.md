@@ -70,10 +70,10 @@ At the moment, I'm working on refactoring the engine from "stack-based" to "stac
 ### Tentative schedule
 
 Milestones                   | Dates | Focus | Deliverable
--------------- ------------- | ----- | ----- | -----------
-"Stackless"                  |      |       |           
-Persistence (code)           |      |       |
-Business Transactions (code) |    |
+---------------------------- | ----- | ----- | -----------
+"Stackless"                  |       |       |           
+Persistence (code)           |       |       |
+Business Transactions (code) |       |       |
 
 ### Task Breakdown
 
