@@ -13,7 +13,10 @@ Implement a Web Service that exposes the same functionality as the REST and JMS 
 
 ### Current Status
 
-Have not yet started. 
+Started working on initial implementation version ("draft"). Figured out basic mechanics of WSDL use. 
+
+Possible design issues that I need to sort out: 
+- versioning of the WSDL/web services (Talk to Babo?)
 
 ### Work Plan
 
