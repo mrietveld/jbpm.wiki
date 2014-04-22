@@ -34,7 +34,7 @@ Possible design issues that I need to sort out:
 
 Milestones | Dates | Focus | Deliverable
 ---------- | ----- | ----- | -----------
-Proof-of-Concept |      |       |           
+Proof-of-Concept | arp 28, 2014  | Dependency and basic impl issues | PoC project that will support further development           
 Runtime/Processes |      |       |
 Human-Task |    | |
 History |    | |
