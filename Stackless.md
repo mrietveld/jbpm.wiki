@@ -63,6 +63,7 @@ There are a number of challenges though:
 - Both the "jbpm.enable.multi.con" code (NodeInstanceImpl) and the SplitInstance code share the
   following code:   
 
+
     if ( !found ) {
     	for ( final Iterator<Connection> iterator = outgoing.iterator(); iterator.hasNext(); ) {
             final Connection connection = (Connection) iterator.next();
