@@ -61,7 +61,7 @@ The psuedo code for the process instance loop will look like this:
 There are a number of challenges though: 
 
 - Both the "jbpm.enable.multi.con" code (NodeInstanceImpl) and the SplitInstance code share the
-  following code: 
+  following code:   
 
     if ( !found ) {
     	for ( final Iterator<Connection> iterator = outgoing.iterator(); iterator.hasNext(); ) {
