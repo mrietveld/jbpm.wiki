@@ -6,19 +6,19 @@ At the moment, an example of the current stack is this:
     > NodeInstanceImpl.trigger(NodeInstance, String) line: 155
       > StartNodeInstance.internalTrigger(NodeInstance, String) line: 43
         > StartNodeInstance.triggerCompleted() line: 66
-          > NodeInstanceImpl.triggerCompleted(String, boolean) line: 296
-            > NodeInstanceImpl.triggerNodeInstance(NodeInstance, String) line: 337
-              > NodeInstanceImpl.trigger(NodeInstance, String) line: 155
+          > StartNodeInstance(NodeInstanceImpl).triggerCompleted(String, boolean) line: 296
+            > StartNodeInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 337
+              > SplitInstance(NodeInstanceImpl).trigger(NodeInstance, String) line: 155
                 > SplitInstance.internalTrigger(NodeInstance, String) line: 63
                   > SplitInstance.executeStrategy(Split, String) line: 117
-                    > NodeInstanceImpl.triggerConnection(Connection) line: 352
-                      > NodeInstanceImpl.triggerNodeInstance(NodeInstance, String) line: 327
-                        > NodeInstanceImpl.trigger(NodeInstance, String) line: 155
+                    > SplitInstance(NodeInstanceImpl).triggerConnection(Connection) line: 352
+                      > SplitInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 327
+                        > ActionNodeInstance(NodeInstanceImpl.trigger(NodeInstance, String) line: 155
                           > ActionNodeInstance.internalTrigger(NodeInstance, String) line: 57
                             > ActionNodeInstance.triggerCompleted() line: 61
-                              > NodeInstanceImpl.triggerCompleted(String, boolean) line: 296
-                                > NodeInstanceImpl.triggerNodeInstance(NodeInstance, String) line: 337
-                                  > NodeInstanceImpl.trigger(NodeInstance, String) line: 155
+                              > ActionNodeInstance(NodeInstanceImpl).triggerCompleted(String, boolean) line: 296
+                                > ActionNodeInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 337
+                                  > ActionNodeInstance(NodeInstanceImpl).trigger(NodeInstance, String) line: 155
 
 It looks like the best place to "snip" the stack is at the end of `NodeInstanceImpl.triggerCompleted(String, boolean)`. 
 
@@ -31,32 +31,25 @@ The first "loop" of the process becomes this:
     > NodeInstanceImpl.trigger(NodeInstance, String) line: 155
       > StartNodeInstance.internalTrigger(NodeInstance, String) line: 43
         > StartNodeInstance.triggerCompleted() line: 66
-    *     > NodeInstanceImpl.triggerCompleted(String, boolean) line: 296
+          > StartNodeInstance(NodeInstanceImpl).triggerCompleted(String, boolean) line: 296
+            > StartNodeInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 337
 
 After which we get this: 
 
-    > NodeInstanceImpl.triggerNodeInstance(NodeInstance, String) line: 337
-      > NodeInstanceImpl.trigger(NodeInstance, String) line: 155
-        > SplitInstance.internalTrigger(NodeInstance, String) line: 63
-          > SplitInstance.executeStrategy(Split, String) line: 117
-            > NodeInstanceImpl.triggerConnection(Connection) line: 352
-              > NodeInstanceImpl.triggerNodeInstance(NodeInstance, String) line: 327
-                > NodeInstanceImpl.trigger(NodeInstance, String) line: 155
-                  > ActionNodeInstance.internalTrigger(NodeInstance, String) line: 57
-                    > ActionNodeInstance.triggerCompleted() line: 61
-    *                 > NodeInstanceImpl.triggerCompleted(String, boolean) line: 296
+    > SplitInstance(NodeInstanceImpl).trigger(NodeInstance, String) line: 155
+      > SplitInstance.internalTrigger(NodeInstance, String) line: 63
+        > SplitInstance.executeStrategy(Split, String) line: 117
+          > SplitInstance(NodeInstanceImpl).triggerConnection(Connection) line: 352
+            > SplitInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 327
 
-As a first refactor step, the `NodeInstanceImpl.triggerCompleted(String, boolean)` will
-return a `Map<org.jbpm.workflow.instance.NodeInstance, String>` that the "process instance loop"
-will then process. 
+And then this:
 
-The psuedo code for the process instance loop will look like this: 
-
-- trigger `start node` 
-    - returns a  `Map<NodeInstance, String>` (The `String` is the (Connection) `ToType`/Connection string. 
-- Add the `Map<NodeInstance, String>` to the queue
-- Check the process instance status (terminate)
-- trigger the next node in the queue
+    > ActionNodeInstance(NodeInstanceImpl.trigger(NodeInstance, String) line: 155
+      > ActionNodeInstance.internalTrigger(NodeInstance, String) line: 57
+        > ActionNodeInstance.triggerCompleted() line: 61
+          > ActionNodeInstance(NodeInstanceImpl).triggerCompleted(String, boolean) line: 296
+            > ActionNodeInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 337
+              > ActionNodeInstance(NodeInstanceImpl).trigger(NodeInstance, String) line: 155
 
 There are a number of challenges though: 
 
