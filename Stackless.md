@@ -18,7 +18,6 @@ At the moment, an example of the current stack is this:
                             > ActionNodeInstance.triggerCompleted() line: 61
                               > ActionNodeInstance(NodeInstanceImpl).triggerCompleted(String, boolean) line: 296
                                 > ActionNodeInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 337
-                                  > ActionNodeInstance(NodeInstanceImpl).trigger(NodeInstance, String) line: 155
 
 It looks like the best place to "snip" the stack is at the end of `NodeInstanceImpl.triggerCompleted(String, boolean)`. 
 
@@ -49,26 +48,4 @@ And then this:
         > ActionNodeInstance.triggerCompleted() line: 61
           > ActionNodeInstance(NodeInstanceImpl).triggerCompleted(String, boolean) line: 296
             > ActionNodeInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 337
-              > ActionNodeInstance(NodeInstanceImpl).trigger(NodeInstance, String) line: 155
 
-There are a number of challenges though: 
-
-Both the "jbpm.enable.multi.con" code (NodeInstanceImpl) and the SplitInstance code share the
-  following code:   
-
-    if ( !found ) {
-      for ( final Iterator<Connection> iterator = outgoing.iterator(); iterator.hasNext(); ) {
-            final Connection connection = (Connection) iterator.next();
-            ConstraintEvaluator constraint = (ConstraintEvaluator) split.getConstraint( connection );
-            if ( constraint != null && constraint.isDefault() || split.isDefault(connection)) {
-              triggerConnection(connection);
-              found = true;
-                break;
-            }
-        }
-    }
-    if ( !found ) {
-        throw new IllegalArgumentException( "OR split could not find at least one valid outgoing connection for split " + getSplit().getName() );
-    }     
-
-This is code that happens *after* where we would have a return. 
