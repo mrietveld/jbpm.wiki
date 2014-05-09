@@ -7,22 +7,24 @@ At the moment, an example of the current stack is this:
       > StartNodeInstance.internalTrigger(NodeInstance, String) line: 43
         > StartNodeInstance.triggerCompleted() line: 66
           > StartNodeInstance(NodeInstanceImpl).triggerCompleted(String, boolean) line: 296
-            > StartNodeInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 337
-              > SplitInstance(NodeInstanceImpl).trigger(NodeInstance, String) line: 155
+    *       > StartNodeInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 337
+    *         > SplitInstance(NodeInstanceImpl).trigger(NodeInstance, String) line: 155
                 > SplitInstance.internalTrigger(NodeInstance, String) line: 63
                   > SplitInstance.executeStrategy(Split, String) line: 117
                     > SplitInstance(NodeInstanceImpl).triggerConnection(Connection) line: 352
-                      > SplitInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 327
-                        > ActionNodeInstance(NodeInstanceImpl.trigger(NodeInstance, String) line: 155
+    *                 > SplitInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 327
+    *                   > ActionNodeInstance(NodeInstanceImpl.trigger(NodeInstance, String) line: 155
                           > ActionNodeInstance.internalTrigger(NodeInstance, String) line: 57
                             > ActionNodeInstance.triggerCompleted() line: 61
                               > ActionNodeInstance(NodeInstanceImpl).triggerCompleted(String, boolean) line: 296
-                                > ActionNodeInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 337
+    *                           > ActionNodeInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 337
 
-It looks like the best place to "snip" the stack is at the end of `NodeInstanceImpl.triggerCompleted(String, boolean)`. 
+It looks like the best place to "snip" the stack is between the `NodeInstanceImpl.triggerNodeInstance(NodeInstance, String)`
+and the `NodeInstanceImpl.trigger(NodeInstance, String)` methods. 
 
-That method would then return an instance of the `NodeInstance` that would normally be triggered
-(in-stack).
+The `NodeInstanceImpl.triggerNodeInstance(NodeInstance, String)` method then returns the information 
+(next `NodeInstance`, connection type `String`) that is then used in the next 'loop' to trigger 
+that node instance. 
 
 The first "loop" of the process becomes this: 
 
@@ -33,7 +35,10 @@ The first "loop" of the process becomes this:
           > StartNodeInstance(NodeInstanceImpl).triggerCompleted(String, boolean) line: 296
             > StartNodeInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 337
 
-After which we get this: 
+The `NodeInstance` argument in the last `triggerNodeInstance(NodeInstance, String)` method is 
+a `SplitInstance` node instance. We use that information to trigger the following node instance,
+which is then run as follow this (the `NodeInstance` argument here is the previous node instance,
+the `StartNodeInstance` node instance. 
 
     > SplitInstance(NodeInstanceImpl).trigger(NodeInstance, String) line: 155
       > SplitInstance.internalTrigger(NodeInstance, String) line: 63
@@ -41,7 +46,7 @@ After which we get this:
           > SplitInstance(NodeInstanceImpl).triggerConnection(Connection) line: 352
             > SplitInstance(NodeInstanceImpl).triggerNodeInstance(NodeInstance, String) line: 327
 
-And then this:
+And so on:
 
     > ActionNodeInstance(NodeInstanceImpl.trigger(NodeInstance, String) line: 155
       > ActionNodeInstance.internalTrigger(NodeInstance, String) line: 57
