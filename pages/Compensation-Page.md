@@ -59,7 +59,7 @@ May 10th: good progress, submited branch to kris to review, expect to be done by
 
 - Stackless refactoring
   - Code
-  - Documentation?
+  - Tests
 - Persistent compensation
   - Code
   - Quickstarts/examples
@@ -80,8 +80,19 @@ Business Transactions (code) | future ( post 6.1 )|       |
 
 ### Task Breakdown
 
-- The "Stackless" refactoring is a big task, because we're intrinsically changing the structure
-of the engine. 
+- Stackless
+  - The "Stackless" refactoring is a big task, because we're intrinsically changing the structure of the engine. 
+    Some of the initial work (and past research) has used this [page](http://www.jroller.com/bobfoster/entry/depth_first_search_with_explicit).
+  - 70% of the tests are done (TDD! okay, not really, just expanding regression tests)
+- Persistent compensation
+  - Code: this will entail modifying the `CompensationScopeInstance` (and related) classes to take advantage of the stackless structure. 
+  - Quickstarts: The tests are decent, just need to formalize them into quickstarts. Maybe Eric can help?
+  - Documentation: Some of this has already been written but commented out. This will be a couple
+    days work.. 
+- Business Transactions
+  - Code: This is just as big as the other two parts and there's no time for it in 6.1. We'll have
+    to further take advantage of the stackless refactoring to do this. I'll have to make sure to get
+    lots of feedback from Maciej and Kris.
 
 ### Coordination with other teams
 

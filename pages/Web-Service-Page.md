@@ -13,17 +13,18 @@ Implement a Web Service that exposes the same functionality as the REST and JMS 
 
 ### Current Status
 
-Started working on initial implementation version ("draft"). Figured out basic mechanics of WSDL use. 
-
-Possible design issues that I need to sort out: 
-- versioning of the WSDL/web services (Talk to Babo?)
+May 10th:
+- I've created the WSDL's and structure for all webservices. 
+- Maciej has provided some good feedback, I need to respond to that. 
+- Versioning has been implemented (double check UDDI versioning article that Kurt pointed out!)
+- I've implemented the execute operation, but not had time to test it
 
 ### Work Plan
 
-- Proof-of-concept with basic arquillian test
+- Proof-of-concept with basic arquillian test (X)
 - Execute operation
-- Runtime operations
   - Documentation
+- Runtime operations
   - Documentation
 - Human-task operations
   - Documentation
@@ -44,8 +45,23 @@ History           | may 23? | Basic history WS                | code, tests, doc
 
 ### Task Breakdown
 
+- Proof-of-concept
+  - done: [here](https://github.com/mrietveld/kie-remote-ws-poc/tree/kie-remote-ws-poc)
+- Execute Service
+  - Create WSDL
+  - Create module with classes generated ( "wsdl-cmd" ) 
+  - Implement in kie-services-remote
+  - Test
+  - Document
+- All Other services (process, task, history)
+  - Create WSDL
+  - Create module with classes generated ( "wsdl" )
+  - Implement in kie-services-remote
+  - Test
+  - Document
+
 ### Coordination with other teams
 
 - Documentation
 - QE/QA
-
+- Evangelism (Eric)

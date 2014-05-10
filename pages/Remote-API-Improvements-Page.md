@@ -28,13 +28,15 @@ May 10th: I've made progress on both the "thin" Remote java API issue and the pr
 
 I need 3-5 more full days for this, including the following, in order of priority: 
 
-- Grab other low-lying fruit from bugzilla's
+- Grab other low-hanging fruit issues from bugzilla's
 - Basic integration tests for JBPM-4178
 - Double check: run full integration test suite  (2 hours)
 - Documentation on process definition feature
 - JAXB "data-only" class generation/module
 
 ### Tentative schedule
+
+(Need to break this down more.. )
 
 Milestones | Dates | Focus | Deliverable
 ---------- | ----- | ----- | -----------
@@ -43,7 +45,21 @@ Extra Operations |      |       |
 
 ### Task Breakdown
 
-See Work Plan
+- Low-hanging fruit
+  - Skim bz's, grab easy issues, implement, test, and document!
+- Basic integration tests
+  - 1 new test method to add to [kie-wb-tests](https://github.com/droolsjbpm/kie-tests/tree/6.0.x/remote-kie-tests/kie-wb-tests)
+  - retrieve process def info, verify, retrieve process def source, verify (beginning, end, sample in middle)
+- Double check
+  - Run kie-wb-tests on jboss, eap and tomcat (and the new jboss-osgi module)
+- Documentatoin
+  - Add to community (6.1/master!)
+  - Inform docs (Vikram) about updates -- where are 6.1 docs located?
+- "data-only" module
+  - jaxb2-maven-plugin usage (kie-services-jaxb dep only for plugin?)
+    - Create xsd 
+    - Generate class defs on the basis of xsd
+  - Create kie-wb-tests module to integration test
 
 ### Coordination with other teams
 
