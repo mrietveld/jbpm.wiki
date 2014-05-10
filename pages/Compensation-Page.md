@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ **Compensation Page**
+> [Home](Home) ▸ **Compensation Page**
 
 ### Overview
 
