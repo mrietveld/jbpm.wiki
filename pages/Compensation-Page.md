@@ -51,7 +51,9 @@ I created the basic framework for Compensation for the 6.0 release. However, I w
 fully implement Compensation becaues of the challenge posed by implementing save point-related
 tasks within the Compensation Scope in the engine. 
 
-At the moment, I'm working on refactoring the engine from "stack-based" to "stackless". 
+May 10th: good progress, submited branch to kris to review, expect to be done by the 14th
+- risk: kris's may find more things wrong with the approach than I expect)
+
 
 ### Work Plan
 
@@ -69,11 +71,12 @@ At the moment, I'm working on refactoring the engine from "stack-based" to "stac
 
 ### Tentative schedule
 
-Milestones                   | Dates | Focus | Deliverable
----------------------------- | ----- | ----- | -----------
-"Stackless"                  |       |       |           
-Persistence (code)           |       |       |
-Business Transactions (code) |       |       |
+Milestones                   | Dates  | Focus | Deliverable
+---------------------------- | -----  | ----- | -----------
+"Stackless"                  | may 14 | stackless refactoring | core engine change, tests, internal documentation
+Persistence (code)           | may 22 | compensation persistence | core engine changes, tests
+Documentation                |  | compensation documentation | docs, examples
+Business Transactions (code) | future ( post 6.1 )|       |
 
 ### Task Breakdown
 

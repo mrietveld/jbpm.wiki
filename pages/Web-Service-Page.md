@@ -21,7 +21,9 @@ Possible design issues that I need to sort out:
 ### Work Plan
 
 - Proof-of-concept with basic arquillian test
+- Execute operation
 - Runtime operations
+  - Documentation
   - Documentation
 - Human-task operations
   - Documentation
@@ -34,10 +36,11 @@ Possible design issues that I need to sort out:
 
 Milestones | Dates | Focus | Deliverable
 ---------- | ----- | ----- | -----------
-Proof-of-Concept | apr 28, 2014  | Dependency and basic impl issues | PoC project that will support further development           
-Runtime/Processes |      |       |
-Human-Task |    | |
-History |    | |
+Proof-of-Concept  | apr 28 | Dependency and basic impl issues | PoC project that will support further development           
+Execute           | may 15? | Basic execute WS                | code, tests, documentation
+Runtime/Processes | may 23? | Basic proces WS                 | code, tests, documentation
+Human-Task        | may 23? | Basic task WS                   | code, tests, documentation
+History           | may 23? | Basic history WS                | code, tests, documentation
 
 ### Task Breakdown
 
