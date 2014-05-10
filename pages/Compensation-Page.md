@@ -45,6 +45,13 @@ Handlers.
 Fully implement Compensation in jBPM, or at least implement the "80% practical/most requested"  
 features. 
 
+#### Primary 6.1 goals
+- Stackless
+- Compensation persistence (this will be late)
+
+#### Nice-to-have
+- Business transactions (Aug/Sep)
+
 ### Current Status
 
 I created the basic framework for Compensation for the 6.0 release. However, I wasn't able to 

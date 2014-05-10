@@ -11,6 +11,23 @@ See [BPMSPL-36](https://issues.jboss.org/browse/BPMSPL-36).
 
 Implement a Web Service that exposes the same functionality as the REST and JMS API's.
 
+#### Primary 6.1 goals
+- Execute/Command web service
+- Execute/Command client side code
+- Execute/Command documentation
+- Execute/Command integration tests
+
+#### Nice-to-have
+- Process web service
+- Task web service
+- Runtime web service
+- History web service
+- Deployment web service
+- Project web service
+
+These goals get exponentially easier with each goal because of accumulated experience, existing
+implementation code and existing test framework code.
+
 ### Current Status
 
 May 10th:

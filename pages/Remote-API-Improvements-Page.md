@@ -14,6 +14,15 @@ Among others, see:
 
 General improvements to both the client side and server side Remote API's
 
+#### Primary 6.1 goals
+- Thin down client side dependencies as much as possible
+- implement process definition operations
+- low-hanging fruit improvements
+
+#### Nice-to-have
+- JAXB "data-only" module for REST
+- more difficult improvements to the Remote API 
+
 ### Current Status
 
 May 10th: I've made progress on both the "thin" Remote java API issue and the process definitions issue. 
