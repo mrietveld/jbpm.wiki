@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ [Compensation](Compensation) ▸ **Compenesation Work Breakdown**
+> [Wiki](Home) ▸ [Compensation](Compensation) ▸ **Compenesation Work Breakdown**  
 `2013-03-01`
 
 # THIS IS *OUTDATED*

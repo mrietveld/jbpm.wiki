@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ [Compensation](Compensation) ▸ **Compenesation Implementation Notes**
+> [Wiki](Home) ▸ [Compensation](Compensation) ▸ **Compenesation Implementation Notes**  
 `2013-03-01`
 
 # THIS IS *OUTDATED*

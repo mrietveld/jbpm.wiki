@@ -1,4 +1,4 @@
-> [Home](Home) ▸ **Rest API Improvements Page**
+> [Home](Home) ▸ **Rest API Improvements Page**  
 `2014-05-10`
 
 ### Overview
