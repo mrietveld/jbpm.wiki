@@ -1,4 +1,7 @@
 > [Wiki](Home) ▸ [Compensation](Compensation) ▸ **Compenesation Implementation Notes**
+`2013-03-01`
+
+# THIS IS *OUTDATED*
 
 - Activities may not be connected to a Compensation Boundary Event via a sequence flow!
   - This *was* the case but *was* also incorrect!
