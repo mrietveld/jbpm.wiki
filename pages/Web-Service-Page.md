@@ -37,6 +37,9 @@ May 10th:
 - Versioning has been implemented (double check UDDI versioning article that Kurt pointed out!)
 - I've implemented the execute operation, but not had time to test it
 
+May 14th: 
+- Starting work on the test suite in kie-tests
+
 ### Work Plan
 
 - Proof-of-concept with basic arquillian test (X)

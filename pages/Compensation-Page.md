@@ -10,6 +10,57 @@ which can be found [here (pdf)](http://www.omg.org/spec/BPMN/20100601/10-06-02.p
 I have extensive notes on my interpretation of the (BPMN2) spec on Compensation which can be found 
 [here](https://github.com/mrietveld/jbpm/wiki/Compensation).
 
+## Goals
+
+Fully implement Compensation in jBPM, or at least implement the "80% practical/most requested"  
+features. 
+
+#### Primary 6.1 goals
+- Compensation persistence
+
+#### Next goals
+- Stackless/action queue implementation
+- Business transactions 
+- Asynchronous compensation
+- Advanced compensation
+
+### Current Status
+
+I created the basic framework for Compensation for the 6.0 release. However, I wasn't able to 
+fully implement Compensation becaues of the challenge posed by implementing safe point-related
+tasks within the Compensation Scope in the engine. 
+
+2013-05-13: talked with Kris, and decided on a more feasible solution and set of priorities:    
+1. Compensation persistence, by making the `CompensationScopeInstance` persistent (protobuf, etc).    
+2. Queue-based implemenation ("stackless"), which will enable business transactions and asynchronous
+compensation    
+3. Advanced compensation, including compensation of for-each, ad-hoc, dynamic and other advanced
+process structures. This is mostly a question of extending existing compensation logic to deal with
+these instances, including certain accounting of node instance states.     
+
+### Work Plan
+
+- Persistent compensation
+  - Code
+  - Quickstarts/examples
+  - Documentation
+- Stackless/Queue refactoring
+  - Tests
+  - Code
+  - Documentation (configuration, behavior)
+- Business Transactions
+  - Code
+  - Quickstarts/examples
+  - Documentation
+
+#### Compensation Persistence
+
+In short, this refers to the ability to use a user task, or other "pausing" task in the compensation 
+handler. 
+
+As of 6.0.2.Final, only script tasks and service tasks which completed could be used with
+compensation. 
+
 #### "Stackless" refactoring
 
 Part of the challenge is that the jBPM engine is a "stack-based" engine: a process instance
@@ -55,51 +106,6 @@ The old way will keep the same behavior as the current implementation, while the
 of course run node instances by looping through a queue of "node instance commands". The existing
 (drools) Action framework will be used for this.
 
-## Goals
-
-Fully implement Compensation in jBPM, or at least implement the "80% practical/most requested"  
-features. 
-
-#### Primary 6.1 goals
-- Compensation persistence 
-
-#### Next goals
-- Stackless/action queue implementation
-- Business transactions 
-- Asynchronous compensation
-- Advanced compensation
-
-### Current Status
-
-I created the basic framework for Compensation for the 6.0 release. However, I wasn't able to 
-fully implement Compensation becaues of the challenge posed by implementing save point-related
-tasks within the Compensation Scope in the engine. 
-
-2013-05-10: good progress, submited branch to Kris to review, expect to be done by the 14th
-
-2013-05-13: talked with Kris, and decided on a more feasible solution and set of priorities:    
-1. Compensation persistence, by making the `CompensationScopeInstance` persistent (protobuf, etc).    
-2. Queue-based implemenation ("stackless"), which will enable business transactions and asynchronous
-compensation    
-3. Advanced compensation, including compensation of for-each, ad-hoc, dynamic and other advanced
-process structures. This is mostly a question of extending existing compensation logic to deal with
-these instances, including certain accounting of node instance states.     
-
-### Work Plan
-
-- Persistent compensation
-  - Code
-  - Quickstarts/examples
-  - Documentation
-- Stackless/Queue refactoring
-  - Tests
-  - Code
-  - Documentation (configuration, behavior)
-- Business Transactions
-  - Code
-  - Quickstarts/examples
-  - Documentation
-
 ### Tentative schedule
 
 Milestones                   | Dates   | Focus                           | Deliverable
@@ -114,7 +120,7 @@ Advanced compensation        | nov 15? |                                 |
 
 - Persistent compensation
   - Code: protobuf and marshaller work to persist `CompensationScopeInstance` (and related) 
-  - Code: taking Snapshots of variable information and persisting it
+  - Code: taking Snapshots of variable information and persisting it?
   - Quickstarts: The tests are decent, just need to formalize them into quickstarts. Maybe Eric can help?
   - Documentation: Some of this has already been written but commented out. 
 - Stackless
