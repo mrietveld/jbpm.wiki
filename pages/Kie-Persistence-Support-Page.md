@@ -28,6 +28,7 @@ No work done yet. There are forks of jbpm (eggeral) with work in them.
 
 ### Work Plan
 
+- Liquibase/database schema migration work
 - Cross-DB test framework
 - Cross-DB implementation and jenkins jobs
 - Multiple ORM test framework
