@@ -3,7 +3,6 @@
 
 ## Further pages
 [Work Plans](Compensation-Work-Breakdown)    
-[Notes](Compensation-Implementation-Notes)    
 [Stackless refactoring](Stackless)
 
 ## Table of Contents
