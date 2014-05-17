@@ -3,8 +3,8 @@
 
 ## Further pages
 [Work Plans](Compensation-Work-Breakdown)    
-[Notes](Compensation-Implementation-Notes)
-[Stackless refactorying](Stackless)
+[Notes](Compensation-Implementation-Notes)    
+[Stackless refactoring](Stackless)
 
 ## Table of Contents
 
@@ -55,7 +55,7 @@ handlers on activites at it's own level.
     compensation handler is either user defined or implicit. The implicit compensation handler of a
     Sub Process calls all compensation handlers of its enclosed Activities in the reverse
     order of Sequence Flow dependencies. If compensation is invoked for an Activity that has not yet
-    completed, or has not completed successfully, nothiing happens (in particular, no error is
+    completed, or has not completed successfully, nothing happens (in particular, no error is
     raised). 
 BPMN2 spec, p. 235
 
@@ -99,7 +99,8 @@ This means the following:
     once that sub-process completes, you can then see that this make sense. 
 - This means that it's *possible* for a sub-process to have **2** compensation handlers: one Compensation 
   Boundary Event (attached to the boundary of the sub-process) and one Compensation Event
-  Sub-Process, within the sub-process itself. Both have the same level of visibility.
+  Sub-Process, within the sub-process itself. Both have the same level of visibility. However, 
+  we (jBPM) will not support this because it's an unclear situation with multiple possible outcomes. 
 
 ## Compensation Handlers
 
@@ -266,7 +267,7 @@ BPMN2 spec, P. 441
   - Hazard
 
 #### Function
-- Component ativities must either
+- Component activities must either
   - **all** complete successfuly
   - or the subprocess must be restored to its original consistent state.
 - Each activity in the transaction executes normally in its turn, but if the
