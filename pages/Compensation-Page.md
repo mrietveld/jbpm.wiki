@@ -10,6 +10,8 @@ which can be found [here (pdf)](http://www.omg.org/spec/BPMN/20100601/10-06-02.p
 I have extensive notes on my interpretation of the (BPMN2) spec on Compensation which can be found 
 [here](https://github.com/mrietveld/jbpm/wiki/Compensation).
 
+The overview jira issue for Compensation is [JBPM-4349](https://issues.jboss.org/browse/JBPM-4349). 
+
 ## Goals
 
 Fully implement Compensation in jBPM, or at least implement the "80% practical/most requested"  
@@ -144,4 +146,3 @@ Advanced compensation        | nov 15? |                                 |
 - QE/QA: keep QE/QA as up-to-date as possible to give them a jump on testing this
 - Documentation: keep them aware of documentation developments (in community docs) so that they 
   can gradually add them to the product docs
-
