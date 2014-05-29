@@ -18,6 +18,12 @@ with that tech.
 - Storing BAM data in large datasets
 - What are leading edge companies (G, F, T, A) doing? What type of opportunities are there? 
 
+#### More Ideas
+
+- [Google Application Engine](https://github.com/droolsjbpm/drools/pull/168)
+- Amazon compute thingy? 
+- Docker instance? 
+
 ### Goals
 
 Create PoC's to illustrate the sweet spots. :) 
