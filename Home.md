@@ -12,6 +12,7 @@ on certain issues can progress very quickly. I will try to update these every 2 
 - [Remote API Improvements](wiki/Remote-API-Improvements-Page)
 - [Compensation](wiki/Compensation-Page)
 - [Kie Persistence Support](wiki/Kie-Persistence-Support-Page)
+- [Leading Edge](wiki/Leading-Edge-Page)
 
 ### Feature notes
 
