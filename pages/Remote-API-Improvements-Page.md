@@ -1,5 +1,5 @@
 > [Home](Home) ▸ **Rest API Improvements Page**  
-`2014-05-10`
+`2014-09-30`
 
 ### Overview
 
@@ -32,6 +32,7 @@ General improvements to both the client side and server side Remote API's
 Sep 30th: 
 - JBPM-4178: done (process definition retrieval)
 - BPMSPL-25: done (kie-remote-client now has a tiny footprint) 
+- BPMSPL-84: 70% done (operations exist, no real tests.. )
 
 ### Work Plan
 
