@@ -31,20 +31,16 @@ implementation code and existing test framework code.
 
 ### Current Status
 
-May 10th:
-- I've created the WSDL's and structure for all webservices. 
-- Maciej has provided some good feedback, I need to respond to that. 
-- Versioning has been implemented (double check UDDI versioning article that Kurt pointed out!)
-- I've implemented the execute operation, but not had time to test it
-
-May 14th: 
-- Starting work on the test suite in kie-tests
+Sep 30th:
+- Command service is done
+- Deployment service is 80%
+- Aiming to finish implementing all of them by Oct 10th
 
 ### Work Plan
 
 - Proof-of-concept with basic arquillian test (X)
-- Execute operation
-  - Documentation
+- Execute operation (X)
+  - Documentation 
 - Runtime operations
   - Documentation
 - Human-task operations
@@ -59,10 +55,10 @@ May 14th:
 Milestones | Dates | Focus | Deliverable
 ---------- | ----- | ----- | -----------
 Proof-of-Concept  | apr 28 | Dependency and basic impl issues | PoC project that will support further development           
-Execute           | may 15? | Basic execute WS                | code, tests, documentation
-Runtime/Processes | may 23? | Basic proces WS                 | code, tests, documentation
-Human-Task        | may 23? | Basic task WS                   | code, tests, documentation
-History           | may 23? | Basic history WS                | code, tests, documentation
+Execute           | Jun 1  | Basic execute WS                | code, tests, documentation
+Runtime/Processes | Oct 10 | Basic proces WS                 | code, tests, documentation
+Human-Task        | Oct 10 | Basic task WS                   | code, tests, documentation
+History           | Oct 10 | Basic history WS                | code, tests, documentation
 
 ### Task Breakdown
 
