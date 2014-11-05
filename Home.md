@@ -19,3 +19,6 @@ on certain issues can progress very quickly. I will try to update these every 2 
 - [Compensation](wiki/Compensation)
 - [Stackless](wiki/Stackless)
 
+### Initial Documentation
+
+- [Pessimistic locking](wiki/Pessimistic-Locking)
