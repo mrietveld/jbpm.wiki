@@ -5,7 +5,7 @@
 
 This is the list of things that I want to work on as of KIE/jBPM/Drools 7.x: 
 
-- [Stackless](wiki/Stackless) and [Compensation](wiki/Compensation-Page)
+- [Stackless](wiki/Stackless-Page) and [Compensation](wiki/Compensation-Page)
 - [Web Services](wiki/Web-Service-Page)
 - [New Persistence](wiki/New-Persistence-Page)
 - [Refactoring and improving the query API](wiki/Query-API-Page)
