@@ -33,7 +33,7 @@ Move the workflow engine to a "Stackless" execution.
   - Backwards compatibility (logs)
   - Documentation (configuration, behavior)
 
-#### Compensation notes
+## Notes
 
 A process instanceproceeds by calling the method(s) of the subsequent nodes. When a process instance reaches a point where the process instance must (temporarily or permanently) stop, the last call terminates, and the
 (java method) stack is cleared.
