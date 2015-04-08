@@ -11,8 +11,9 @@ can be very easily adapated to. To start with:
 This details idea's and efforts to integrate jBPM (and the rest of drools/jbpm/kie) 
 with that tech.
 
-#### Ideas
+#### Notes
 
+Ideas:  
 - Managing massively large processes (and rules)
 - Applying processes to massively large input ("code -> data" principle?)
 - Storing BAM data in large datasets

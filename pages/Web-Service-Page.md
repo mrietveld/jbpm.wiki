@@ -10,7 +10,7 @@ See [BPMSPL-36](https://issues.jboss.org/browse/BPMSPL-36).
 
 ### Goals
 
-Implement Web Services that exposes the same functionality as the REST and JMS API's.
+Implement Web Services that expose the same functionality as the REST and JMS API's.
 
 #### Primary goals
 - Process web service

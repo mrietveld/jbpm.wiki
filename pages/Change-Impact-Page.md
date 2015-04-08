@@ -4,7 +4,7 @@
 ### Overview
 
 ### Goals
-
+- Change Impact functionality implemented and usable in kie (drools) workbench
 
 #### Primary 6.3.x goals
 - goals
