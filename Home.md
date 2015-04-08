@@ -12,10 +12,11 @@ on certain issues can progress very quickly. I will try to update these every mo
 - [Stackless](wiki/Stackless-Page) and [Compensation](wiki/Compensation-Page)
 - [Change Impact](wiki/Change-Impact-Page)
 
-### Nice to haves
+### Later (post 6.3)
 
 - [Web Services](wiki/Web-Service-Page)
 - [jBPM Query infrastructure improvements](wiki/jBPM-Query-Page)
+- [UI Integration Tests](wiki/UI-Integration-Tests-Page)
 
 ### Other interesting work
 
