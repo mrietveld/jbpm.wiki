@@ -1,5 +1,5 @@
-> [Home](Home) ▸ **Compensation Page**  
-`2014-05-13`
+> [Home](Home) ▸ **1-Pager: Compensation**  
+`2015-04-08`
 
 ### Overview
 
@@ -10,21 +10,22 @@ which can be found [here (pdf)](http://www.omg.org/spec/BPMN/20100601/10-06-02.p
 I have extensive notes on my interpretation of the (BPMN2) spec on Compensation which can be found 
 [here](https://github.com/mrietveld/jbpm/wiki/Compensation).
 
-The overview jira issue for Compensation is [JBPM-4349](https://issues.jboss.org/browse/JBPM-4349). 
 
 ## Goals
 
-Fully implement Compensation in jBPM, or at least implement the "80% practical/most requested"  
-features. 
+Fully implement Compensation in jBPM features. 
 
-#### Primary 6.1 goals
-- Compensation persistence
+The overview jira issue for Compensation is [JBPM-4349](https://issues.jboss.org/browse/JBPM-4349). 
 
-#### Next goals
+#### Primary 6.3 goals
 - Stackless/action queue implementation
+- Compensation persistence
+- Ordered compensation
+- Cancel event compensation
+
+#### Nice to haves
 - Business transactions 
 - Asynchronous compensation
-- Advanced compensation
 
 ### Current Status
 
@@ -32,7 +33,7 @@ I created the basic framework for Compensation for the 6.0 release. However, I w
 fully implement Compensation becaues of the challenge posed by implementing safe point-related
 tasks within the Compensation Scope in the engine. 
 
-2013-05-13: talked with Kris, and decided on a more feasible solution and set of priorities:    
+`2013-05-13`: talked with Kris, and decided on a more feasible solution and set of priorities:    
 1. Compensation persistence, by making the `CompensationScopeInstance` persistent (protobuf, etc).    
 2. Queue-based implemenation ("stackless"), which will enable business transactions and asynchronous
 compensation    
@@ -108,15 +109,9 @@ The old way will keep the same behavior as the current implementation, while the
 of course run node instances by looping through a queue of "node instance commands". The existing
 (drools) Action framework will be used for this.
 
-### Tentative schedule
+### Deadlines
 
-Milestones                   | Dates   | Focus                           | Deliverable
----------------------------- | -----   | ------------------------------- | -----------
-Compensation Persistence     | may 22  | compensation persistence        | core engine changes, tests, documentation, examples
-"Stackless"                  | aug 1?  | stackless refactoring           | core engine change, tests, internal documentation
-Business Transactions        | sep 15? |                                 |
-Asynchronous compensation    | okt 15? |                                 |
-Advanced compensation        | nov 15? |                                 |
+June 1rst for the 6.3 code freeze
 
 ### Task Breakdown
 
@@ -140,9 +135,11 @@ Advanced compensation        | nov 15? |                                 |
 
 ### Coordination with other teams
 
-- Tiho: Designer will have to add the capability for Compensation Handlers, related events
+- Tiho: 
+  - Designer will have to add the capability for Compensation Handlers, related events
   and Business transactions
-- Bob: The Eclipse BPMN2 designer will have to add the same things as Designer
-- QE/QA: keep QE/QA as up-to-date as possible to give them a jump on testing this
-- Documentation: keep them aware of documentation developments (in community docs) so that they 
-  can gradually add them to the product docs
+- Bob: 
+  - The Eclipse BPMN2 designer will have to add the same things as Designer
+- QE/QA: 
+  - keep QE/QA as up-to-date as possible to give them a jump on testing this
+- Documentation: 

@@ -1,15 +1,22 @@
-> [Home](Home) ▸ **Stackless Page**  
-`2015-03-17`
+> [Home](Home) ▸ **1-Pager: Stackless**  
+`2015-04-08`
 
 ### Overview
 
 "Stackless" refers to a refactoring of the jBPM workflow engine. 
 
-We currently have a "recursive" implementation of a process instance: the start node, calls the following node implementation, which calls the following node implementation, and so on and so forth. In this way, the process instance (between save points), builds up a "stack" of node instance methods which then all exit when the process instance reaches a save point. 
+We currently have a "recursive" implementation of a process instance: the start node, calls the 
+following node implementation, which calls the following node implementation, and so on and so 
+forth. In this way, the process instance (between save points), builds up a "stack" of node instance 
+methods which then all exit when the process instance reaches a save point. 
 
-A "stackless" implementation will loop through node instances and then execute each node instance. At the end of a node instance, the method will execute, so that no "stack" of node instance method calls will be built. 
+A "stackless" implementation will loop through node instances and then execute each node instance. 
+At the end of a node instance, the method will execute, so that no "stack" of node instance method 
+calls will be built. 
 
-This refactoring is necessary in order to implement certain features of compensation. However, this refactoring will also prepare the jBPM workflow engine to be more distributable (run in parallel, swap state, etc.)
+This refactoring is necessary in order to implement certain features of compensation. However, this 
+refactoring will also prepare the jBPM workflow engine to be more distributable (run in parallel, 
+swap state, etc.)
 
 The overview jira issue for Compensation is [JBPM-4349](https://issues.jboss.org/browse/JBPM-4349). 
 
@@ -20,8 +27,8 @@ Move the workflow engine to a "Stackless" execution.
 #### Primary 6.3 goals
 - "Stackless" execution model
 
-#### Next goals
-- Backwards compatibility for logs
+#### Nice to haves
+- Possible backwards compatibility for logs
 
 ### Current Status
 
@@ -35,10 +42,11 @@ Move the workflow engine to a "Stackless" execution.
 
 ## Notes
 
-A process instanceproceeds by calling the method(s) of the subsequent nodes. When a process instance reaches a point where the process instance must (temporarily or permanently) stop, the last call terminates, and the
-(java method) stack is cleared.
+A process instanceproceeds by calling the method(s) of the subsequent nodes. When a process instance 
+reaches a point where the process instance must (temporarily or permanently) stop, the last call 
+terminates, and the (java method) stack is cleared.
 
-Compensation, however, has a number of semantics which make it unique with regards to other
+Compensation, however, has a number of semantics which make it unique with regards to other 
 behaviors in BPMN2:
 - trigger order
 - "saved-state" logic (order of compensation handlers)
@@ -76,15 +84,14 @@ The old way will keep the same behavior as the current implementation, while the
 of course run node instances by looping through a queue of "node instance commands". The existing
 (drools) Action framework will be used for this.
 
-### Tentative schedule
+### Deadlines
 
-Milestones                   | Dates   | Focus                           | Deliverable
----------------------------- | -----   | ------------------------------- | -----------
-"Stackless"                  | April 31| stackless refactoring           | core engine change, tests, 
+June 1rst (related to 6.3.x code freeze).
 
 ### Task Breakdown
 
-- The "Stackless" refactoring is a big task, because we're intrinsically changing the structure    of the engine. 
+- The "Stackless" refactoring is a big task, because we're intrinsically changing the structure of 
+the engine. 
 - This [branch](https://github.com/mrietveld/jbpm/tree/stackless-2) is a decent start, but it's 
   written for a stack impl, not a queue impl (ANT/ANL behavior). It does identify a lot of the 
   points where changes will need to be made, though. 

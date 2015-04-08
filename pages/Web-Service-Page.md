@@ -5,20 +5,14 @@
 
 ### Overview
 
-A Web Service for BPMS that interfaces with the execution server. 
+Web Services for BPMS that interfaces with the internal execution server. 
 See [BPMSPL-36](https://issues.jboss.org/browse/BPMSPL-36).
 
 ### Goals
 
-Implement a Web Service that exposes the same functionality as the REST and JMS API's.
+Implement Web Services that exposes the same functionality as the REST and JMS API's.
 
-#### Primary 6.1 goals
-- Execute/Command web service
-- Execute/Command client side code
-- Execute/Command documentation
-- Execute/Command integration tests
-
-#### Nice-to-have
+#### Primary goals
 - Process web service
 - Task web service
 - Runtime web service
@@ -29,18 +23,14 @@ Implement a Web Service that exposes the same functionality as the REST and JMS 
 These goals get exponentially easier with each goal because of accumulated experience, existing
 implementation code and existing test framework code.
 
+#### Nice to Have
+
 ### Current Status
 
-Sep 30th:
-- Command service is done
-- Deployment service is 80%
-- Aiming to finish implementing all of them by Oct 10th
+There's some design work. 
 
 ### Work Plan
 
-- Proof-of-concept with basic arquillian test (X)
-- Execute operation (X)
-  - Documentation 
 - Runtime operations
   - Documentation
 - Human-task operations
@@ -50,32 +40,7 @@ Sep 30th:
 - Deployment operations? 
   - Documentation
 
-### Tentative schedule
-
-Milestones | Dates | Focus | Deliverable
----------- | ----- | ----- | -----------
-Proof-of-Concept  | apr 28 | Dependency and basic impl issues | PoC project that will support further development           
-Execute           | Jun 1  | Basic execute WS                | code, tests, documentation
-Runtime/Processes | Oct 10 | Basic proces WS                 | code, tests, documentation
-Human-Task        | Oct 10 | Basic task WS                   | code, tests, documentation
-History           | Oct 10 | Basic history WS                | code, tests, documentation
-
-### Task Breakdown
-
-- Proof-of-concept
-  - done: [here](https://github.com/mrietveld/kie-remote-ws-poc/tree/kie-remote-ws-poc)
-- Execute Service
-  - Create WSDL
-  - Create module with classes generated ( "wsdl-cmd" ) 
-  - Implement in kie-services-remote
-  - Test
-  - Document
-- All Other services (process, task, history)
-  - Create WSDL
-  - Create module with classes generated ( "wsdl" )
-  - Implement in kie-services-remote
-  - Test
-  - Document
+### Deadlines
 
 ### Coordination with other teams
 
