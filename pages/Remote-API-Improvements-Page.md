@@ -39,14 +39,9 @@ Sep 30th:
 - query service needs bugfixing and refinement
 - lots of documentation is needed
 
-### Tentative schedule
+### Deadlines
 
-(Need to break this down more.. )
-
-Milestones | Dates | Focus | Deliverable
----------- | ----- | ----- | -----------
-Client |      |       |           
-Extra Operations |      |       |
+Community 6.2.0.Final (September, 2014)
 
 ### Task Breakdown
 

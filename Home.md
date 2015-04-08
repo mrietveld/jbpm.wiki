@@ -15,8 +15,7 @@ on certain issues can progress very quickly. I will try to update these every mo
 ### Nice to haves
 
 - [Web Services](wiki/Web-Service-Page)
-- [Refactoring and improving the query API](wiki/Query-API-Page)
-- [Remote API Improvements](wiki/Remote-API-Improvements-Page)
+- [jBPM Query infrastructure improvements](wiki/jBPM-Query-Page)
 
 ### Other interesting work
 
@@ -30,3 +29,7 @@ on certain issues can progress very quickly. I will try to update these every mo
 ### Initial Documentation
 
 - [Pessimistic locking](wiki/Pessimistic-Locking)
+
+# Finished Work
+
+- [Remote API Improvements](wiki/Remote-API-Improvements-Page)
