@@ -83,10 +83,11 @@ Start in July 2015 -- there's simply too much other work to do anything before t
 ### Task Breakdown
 
 This is an iterative middle-term (not short-term, not long-term) project with the following steps:  
-1. Create a Proof-Of-Concept project that explores and identifies the technologies we want to use
-2. Create a few initial UI integration tests that can be incorporated into the build
-3. Identify, share and enforce UI coding best practices to make UI integration tests possible
-4. Create a larger suite of UI integration tests
+
+1. Create a Proof-Of-Concept project that explores and identifies the technologies to use  
+2. Create a few initial UI integration tests that can be incorporated into the build  
+3. Identify, share and enforce UI coding best practices to make UI integration tests possible  
+4. Create a larger suite of UI integration tests  
 
 ### Coordination with other teams
 - QA 
