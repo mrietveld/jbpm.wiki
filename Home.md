@@ -8,14 +8,15 @@ on certain issues can progress very quickly. I will try to update these every mo
 
 ### Community 6.3 work
 
-- [Execution Server Remote API](wiki/Execution-Server-Remote-API-Page)
-- [Stackless](wiki/Stackless-Page) and [Compensation](wiki/Compensation-Page)
 - [Change Impact](wiki/Change-Impact-Page)
+- [Execution Server Remote API](wiki/Execution-Server-Remote-API-Page)
+- [Stackless](wiki/Stackless-Page) 
+- [jBPM Query infrastructure improvements](wiki/jBPM-Query-Page)
 
-### Later (post 6.3)
+### Community 7.0 Work
 
 - [Web Services](wiki/Web-Service-Page)
-- [jBPM Query infrastructure improvements](wiki/jBPM-Query-Page)
+- [Compensation](wiki/Compensation-Page)
 - [UI Integration Tests](wiki/UI-Integration-Tests-Page)
 
 ### Other interesting work
