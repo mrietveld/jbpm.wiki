@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ [Compensation](Compensation) ▸ **Stackless**  
+> [Wiki](Home) ▸ [Stackless 1-Pager](Stackless-Page) ▸ **Stackless Implementaiton Notes**  
 `2014-05-09`
 
 Notes on the stackless implementation

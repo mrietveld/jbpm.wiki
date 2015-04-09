@@ -42,7 +42,9 @@ Move the workflow engine to a "Stackless" execution.
 
 ## Notes
 
-A process instanceproceeds by calling the method(s) of the subsequent nodes. When a process instance 
+[More notes](Stackless-implementation-notes)
+
+A process instance proceeds by calling the method(s) of the subsequent nodes. When a process instance 
 reaches a point where the process instance must (temporarily or permanently) stop, the last call 
 terminates, and the (java method) stack is cleared.
 
@@ -92,7 +94,7 @@ June 1rst (related to 6.3.x code freeze).
 
 - The "Stackless" refactoring is a big task, because we're intrinsically changing the structure of 
 the engine. 
-- This [branch](https://github.com/mrietveld/jbpm/tree/stackless-2) is a decent start, but it's 
+- This [branch](https://github.com/mrietveld/jbpm/tree/_stackless-2) is a decent start, but it's 
   written for a stack impl, not a queue impl (ANT/ANL behavior). It does identify a lot of the 
   points where changes will need to be made, though. 
 
