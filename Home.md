@@ -6,18 +6,15 @@ of my progress, but I also sometimes sketch out ideas on them. In essence, the i
 a snapshot from the last date changed (see the top of the page): sometimes the work
 on certain issues can progress very quickly. I will try to update these every month.  
 
-### Community 6.3 work
+### Community 6.4 work
 
 - [Change Impact](wiki/Change-Impact-Page)
-- [Execution Server Remote API](wiki/Execution-Server-Remote-API-Page)
+- [Web Services](wiki/Web-Service-Page)
 - [Stackless](wiki/Stackless-Page) 
-- [jBPM Query infrastructure improvements](wiki/jBPM-Query-Page)
 
 ### Community 7.0 Work
 
-- [Web Services](wiki/Web-Service-Page)
 - [Compensation](wiki/Compensation-Page)
-- [UI Integration Tests](wiki/UI-Integration-Tests-Page)
 
 ### Other interesting work
 
@@ -35,3 +32,6 @@ on certain issues can progress very quickly. I will try to update these every mo
 # Finished Work
 
 - [Remote API Improvements](wiki/Remote-API-Improvements-Page)
+- [Execution Server Remote API](wiki/Execution-Server-Remote-API-Page)
+- [jBPM Query infrastructure improvements](wiki/jBPM-Query-Page)
+- [UI Integration Tests](wiki/UI-Integration-Tests-Page)
