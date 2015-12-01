@@ -1,5 +1,5 @@
 > [Home](Home) ▸ **1-Pager: Compensation**  
-`2015-04-08`
+`2015-12-01`
 
 ### Overview
 
@@ -16,7 +16,7 @@ Fully implement Compensation in jBPM features.
 
 The overview jira issue for Compensation is [JBPM-4349](https://issues.jboss.org/browse/JBPM-4349). 
 
-#### Primary 6.3 goals
+#### Primary 7.0 goals
 - Stackless/action queue implementation
 - Compensation persistence
 - Ordered compensation
@@ -31,6 +31,37 @@ The overview jira issue for Compensation is [JBPM-4349](https://issues.jboss.org
 I created the basic framework for Compensation for the 6.0 release. However, I wasn't able to 
 fully implement Compensation becaues of the challenge posed by implementing safe point-related
 tasks within the Compensation Scope in the engine. 
+
+`2015-10`: At Barcelona, Kris created these code modifications to the `NodeInstanceImpl` class 
+that do the trick: 
+
+``` java
+protected void triggerCompleted(String type, boolean remove) {
+    ((StatefulKnowledgeSessionImpl) getProcessInstance().getKnowledgeRuntime())
+        .addPropagation(new TriggerCompleted(this, type, remove));
+
+}
+
+private void internalTriggerCompleted(String type, boolean remove) {
+```
+and
+
+``` java
+public class TriggerCompleted extends AbstractPropagationEntry {
+    private String type;
+    private boolean remove;
+    private NodeInstanceImpl nodeInstance;
+
+    public TriggerCompleted(NodeInstanceImpl nodeInstance, String type, boolean remove) {
+        this.type = type;
+        this.remove = remove;
+        this.nodeInstance = nodeInstance;
+    }
+    public void execute(InternalWorkingMemory wm) {
+        nodeInstance.internalTriggerCompleted(type, remove);
+    }
+}
+``` 
 
 `2013-05-13`: talked with Kris, and decided on a more feasible solution and set of priorities:    
 1. Compensation persistence, by making the `CompensationScopeInstance` persistent (protobuf, etc).    
@@ -110,7 +141,7 @@ of course run node instances by looping through a queue of "node instance comman
 
 ### Deadlines
 
-June 1rst for the 6.3 code freeze
+7.0
 
 ### Task Breakdown
 
