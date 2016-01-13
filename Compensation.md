@@ -2,8 +2,8 @@
 `2013-03-01`
 
 ## Further pages
-[Work Plans](Compensation-Work-Breakdown)    
-[Stackless refactoring](Stackless)
+[Work Plans](Compensation-page)    
+[Stackless refactoring](Stackless-page)
 
 ## Table of Contents
 
