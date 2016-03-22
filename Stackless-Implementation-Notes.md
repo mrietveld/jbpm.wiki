@@ -3,15 +3,59 @@
 
 ## Notes on the stackless implementation
 
-### Questions
+In `RunProcessInstance`, we have the following: 
 
-- Mario: what does the `isMarshallable()` method of the the `PropagationEntry` instance actually
-  mean?
-  - I might need to marshall node instances?
-- Mario: how should we/I use the propagation queue? 
-  - A: add node instance triggers and let them be executed? (But that grows the stack.. )
-  - B: add a process instance trigger? 
+    private final Stack<Deque<ProcessActionTrigger>> processActionQueueStack = new Stack<Deque<ProcessActionTrigger>>();
 
+This field represents a stack of execution queues. 
+
+An execution queue represents one of 3 things
+
+- The queue used for the ("normal") start of a process instance
+- The queue added and used when an event is signalled
+- The queue added and used when we enter an exception scope
+
+The main reason for having a stack of queues (instead of just one queue) is that there are certain
+actions that always need to be taken at the end of an event being signalled, or after an exception
+scope has been handled. 
+
+If we try to solve these situations (signal-events, exception scopes) with just one queue, the logic
+to keep track of when the "end" or "clean-up" action should be taken becomes complex and ugly.  
+
+An easier way to understand this is the following: _implementation_ vs _execution_.
+
+1. With the "old" recursive  execution model: a lot of the implementation logic (such as, how to
+clean up after an fault node triggered an exception scope) was part of the execution logic. 
+
+For example: 
+
+1. The `FaultNodeInstance` triggers, 
+2. .. which triggers the exception scope
+3. The exception scope does it thing
+4. and when the "stack" has returned, the `FaultNodeInstance` then calls the clean up code. 
+
+In this instance, because 2, 3, and 4, happen in sequence, and because the we have an execution
+model in which 3 does all sorts of things (instead of, for example, returning asynchronously),
+everything works. 
+
+However, what's "built-in" here is that **3 must always happen before 4**. In other words, the
+exception scope must always have done it's things before 4 happens. 
+
+But that's a problem: what if we have a save-point, such as a human task? Well, that's our bug and
+to some extent one of the 3 big challenges with Compensation! 
+
+so we want to do this: 
+
+1. The `FaultNodeInstance` triggers, 
+2. .. which triggers the exception scope 
+
+
+
+### Questions / Challenges
+
+- Mario is developing logic so that some `PropgationEntry` actions can be excuted in parallel. 
+   - We need to make sure that this *does* not happen when we have a timer (or async) job
+     that fires a `RunProcessInstance` action. 
 
 ### Stack trace
 
